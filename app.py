@@ -169,21 +169,28 @@ for dirpath, dirnames, filenames in os.walk(UAP_PATH):
 for i in range(len(UAPS)):
     UAPS[i] = f"{UAP_PATH}/{UAPS[i]}"
 
-def check_deadlines_and_send_emails(delay = 10):
+
+def check_deadlines_and_send_emails(delay=10):
     """
     Worker function for checking whether a deadline is over, marking it so, and sending emails notifying so.
 
     Args:
         delay (int, optional): Defaults to 120s. Represents the seconds between checking if a deadline is over
     """
-    
+
     while True:
         for d in deadlines:
             if d.remaining_time(datetime.datetime.now()) < 0 and not d.expired:
                 d.expired = True
-                mail.send_email(f"UH OH! You didn't finish {d.name} in time!", "Prepare for punishment :3!")
+                mail.send_email(
+                    f"UH OH! You didn't finish {d.name} in time!",
+                    "Prepare for punishment :3!",
+                )
         time.sleep(delay)
+
+
 threading.Thread(target=check_deadlines_and_send_emails).start()
+
 
 def init_guestbook(path: str) -> None:
     if not os.path.isfile(path):
@@ -299,15 +306,17 @@ def test():
         d.append(i)
     return flask.jsonify(d)"""
 
+
 @app.route("/orion", methods=["GET"])
 def orion():
     r = ""
     num = random.randrange(5_000, 10_999)
     for i in range(num):
         r += "!"
-    r+=f"\n(FUCK YOU - SENDS YOU {num} EXCLAMATION MARKS!)"
+    r += f"\n(FUCK YOU - SENDS YOU {num} EXCLAMATION MARKS!)"
     return r
-        
+
+
 @app.route("/", methods=["GET"])
 def main():
     global last_cpu
@@ -315,7 +324,7 @@ def main():
     if time.time() - last_accessed >= CPU_INTERVAL:
         last_cpu = psutil.cpu_percent(interval=0.5)
         last_accessed = time.time()
-    CPU = last_cpu
+
     to = datetime.datetime.today()
     year_percentage = datetime.datetime.now().timetuple().tm_yday / 365 * 100
     context = {
@@ -337,13 +346,12 @@ def bully():
     if time.time() - last_accessed >= CPU_INTERVAL:
         last_cpu = psutil.cpu_percent(interval=0.5)
         last_accessed = time.time()
-    CPU = last_cpu
     to = datetime.datetime.today()
     year_percentage = datetime.datetime.now().timetuple().tm_yday / 365 * 100
     remtimes: dict = {}
     for d in deadlines:
         remtimes[d.name] = d.remaining_time(date=datetime.datetime.now())
-        
+
     context = {
         "year": f"Today's date is the {to.day}. day of the {to.month}. month of the year {to.year}! Info as of {datetime.datetime.fromtimestamp(last_accessed).time()}.",
         "year_percentage": year_percentage,
@@ -364,7 +372,7 @@ def send_bully():
     print(d)
     if d.remaining_time(datetime.datetime.now()) < 0:
         mail.send_email(
-            f"{flask.request.form.get("name", None)} says: {flask.request.form.get("subject", None)}",
+            f"{flask.request.form.get('name', None)} says: {flask.request.form.get('subject', None)}",
             flask.request.form.get("text", None),
         )
     return flask.redirect("/bully")
@@ -377,7 +385,6 @@ def maya():
     if time.time() - last_accessed >= CPU_INTERVAL:
         last_cpu = psutil.cpu_percent(interval=0.5)
         last_accessed = time.time()
-    CPU = last_cpu
     to = datetime.datetime.today()
     year_percentage = datetime.datetime.now().timetuple().tm_yday / 365 * 100
     context = {
@@ -418,7 +425,7 @@ def img():
     if path:
         try:
             r = requests.get(path, headers=headers)
-            if not r.status_code == 200:
+            if r.status_code != 200:
                 get_random = True
         # print(r.content)
         # print(r.status_code)
@@ -458,7 +465,6 @@ def chatroom():
     if time.time() - last_accessed >= CPU_INTERVAL:
         last_cpu = psutil.cpu_percent(interval=0.5)
         last_accessed = time.time()
-    CPU = last_cpu
     to = datetime.datetime.today()
     year_percentage = datetime.datetime.now().timetuple().tm_yday / 365 * 100
     if len(chats) > MAX_SCROLLBACK:
@@ -608,7 +614,6 @@ def guestbook_add():
             not flask.request.form.get("captcha", None).lower()
             in challenges[captchas[int(captcha_id)]]
         ):
-
             raise ValueError("Incorrect Captcha!")
         challenges.pop(captchas[int(captcha_id)])
     except Exception as e:
@@ -626,6 +631,7 @@ def guestbook_add():
         image = flask.request.form.get("image", None)
     except:
         pass
+    site = site.strip("https://").strip("http://")
     if nh3.is_html(contents):
         cln.clean(contents)
     write_guestbook(signature(name, contents, site, mail, image))
