@@ -56,13 +56,13 @@ def generate_captcha_from_text(input_text: str, Line_Chars: int) -> Image:
                                         random.randint(75, 230),
                                         random.randint(100, 255),
                                     )
-                                """print(width)
+                                print(width)
                                 print(height)
                                 print(w + wp)
                                 print(h + p)
                                 print(shape)
-                                print()"""
-                                pixels[w + wp, h + p] = cCol
+                                print()
+                                pixels[min((w + wp), width - 1), min((h + p),height-1)] = cCol
                                 chunk += 1
                         h += p
     iDraw = ImageDraw.Draw(iOpen)

@@ -1,17 +1,20 @@
-import flask
-import os
-import psutil
 import datetime
-import time
-from dataclasses import dataclass
+import io
+import os
 import pathlib
 import random
-import nh3
-import requests
-import captcha
-import io
-import mail
 import threading
+import time
+from dataclasses import dataclass
+
+import flask
+import nh3
+import psutil
+import requests
+
+import captcha
+import mail
+
 
 @dataclass
 class signature:
@@ -173,7 +176,7 @@ def check_deadlines_and_send_emails(delay = 10):
     Args:
         delay (int, optional): Defaults to 120s. Represents the seconds between checking if a deadline is over
     """
-    global deadlines
+    
     while True:
         for d in deadlines:
             if d.remaining_time(datetime.datetime.now()) < 0 and not d.expired:
