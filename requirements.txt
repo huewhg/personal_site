@@ -5,3 +5,4 @@ requests
 pillow
 argon2
 zombie-imp
+argon2-cffi
