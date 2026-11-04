@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://unpkg.com/7.css" />
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="https://files.catbox.moe/fawl7f.ico"
+    />
+    <!--
+    Thanks to 7.css, amazing!
+    https://khang-nd.github.io/7.css/
+    -->
+    <title>mesna.cz</title>
+    <style>
+            a {
+              color: black;
+            }
+            a:hover {
+              color: black;
+              text-decoration-line: none;
+            }
+            .ccss {
+              color: blue;
+            }
+            .ccss:hover {
+              text-decoration-line: underline;
+              color: blue;
+            }
+            .abcd {
+              max-width: 100%;
+              min-height: 90%;
+            }
+            body {
+              font:
+                9pt "Segoe UI",
+                "SegoeUI",
+                "Noto Sans",
+                sans-serif;
+            }
+            .inln{
+              max-height=1%;
+            }
+            img {
+          image-rendering: auto;
+          image-rendering: crisp-edges;
+          image-rendering: pixelated;
+          image-rendering: -webkit-optimize-contrast;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="window glass active abcd"></div>
+    <div class="title-bar">
+      <div class="title-bar-text">{{code}} - {{name}}</div>
+      <div class="title-bar-controls">
+        <button aria-label="Minimize"></button>
+        <button aria-label="Restore"></button>
+        <button aria-label="Close"></button>
+      </div>
+    </div>
+    <div class="window-body has-space">
+      <p>Welp. This isn't supposed to happen. Someone here has been awfully naughty. It could've been me, yeah. BUT IT WAS PROBABLY YOU! (people call me a good puppy all the time!). </br>Well, go and fix this mess! Here's some info about the error, that should help. And if even that doesn't help, have a topical cat pictures courtesy of <a href="https://http.cat/status/{{code}}">http.cat</a>. What? No, I won't help! I'm... busy! If you REALLY need it... File an issue on the <a href="https://github.com/huewhg/personal_site">github</a>, okay?!</p>
+      <hr>
+    <p>{{code}} - {{name}}</br>{{description}}</p>
+    <img src="https://http.cat/{{code}}">
+    </div>
+  </body>
+</html>

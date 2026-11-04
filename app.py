@@ -14,6 +14,8 @@ import requests
 
 import captcha
 import mail
+from argon2 import PasswordHasher
+from werkzeug.exceptions import HTTPException
 
 
 @dataclass
@@ -144,6 +146,7 @@ CPU_INTERVAL = 5
 cwd = pathlib.Path.cwd()
 print(cwd)
 GUESTBOOK_PATH = str(cwd.parent) + "/disk/guestbook.txt"
+ODYSSEY_PWD_PATH = str(cwd.parent) + "/disk/odyssey_PWD.txt"
 CHATROOM_PATH = str(cwd.parent) + "/disk/chatroom.txt"
 if not os.path.exists(str(cwd.parent) + "/disk/"):
     os.mkdir(str(cwd.parent) + "/disk/")
@@ -397,8 +400,29 @@ def maya():
         "maya.html",
         **context,
     )
+@app.errorhandler(HTTPException)
+def handle_exception(e):
+    context = {
+            "code": e.code,
+            "name": e.name,
+            "description": e.description,
+        }
+    
+    return flask.render_template("error.html",**context)
 
-
+@app.route("/ai", methods=["GET"])
+def ai():
+    while True:
+        try:
+            flask.abort(random.randint(100,599))
+            break
+        except LookupError:
+            pass
+    context = {}
+    return flask.render_template(
+        "ai.html",
+        **context,
+    )
 @app.route("/images", methods=["GET"])
 def img():
     headers = {
@@ -415,7 +439,6 @@ def img():
         "Sec-Fetch-Site": "same-origin",
         "Sec-Fetch-Mode": "no-cors",
         "Sec-Fetch-Dest": "image",
-        "Referer": "http://127.0.0.1:5001/guestbook",
         "Accept-Encoding": "gzip, deflate, br, zstd",
         "Accept-Language": "en-US,en;q=0.9,cs-CZ;q=0.8,cs;q=0.7",
     }
@@ -589,7 +612,20 @@ def guestbook():
         "guestbook.html",
         **context,
     )
-
+@app.route("/odyssey_check_pwd", methods=["GET"])
+def odyssey_check_pwd():
+    resp = flask.redirect("/chatroom")
+    ph = PasswordHasher()
+    with open(ODYSSEY_PWD_PATH,"r") as f:
+        hash:str = ph.hash(f.read().strip().strip("\n"))
+    try:
+        ph.verify(hash, "ILoveFeetAndMensa")
+        
+        resp.set_cookie("uid", str(users.index(per)))
+    except:
+        pass
+    return resp
+    
 
 @app.route("/guestbook_add", methods=["POST"])
 def guestbook_add():
