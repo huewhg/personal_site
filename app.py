@@ -311,22 +311,6 @@ get_guestbook()
 def discord():
     return "dh=fbeb7eb9df795e0918046a4d8102679bce8525cd"
 
-
-@app.before_request
-def before() -> None:
-    """Block certain IPs from acessing content!!"""
-
-    if (
-        flask.request.headers.get("Cf-Connecting-Ip", flask.request.remote_addr)
-        == "37.143.117.214"
-    ):
-        flask.abort(404)
-        mail.send_email(
-            "ILLEGAL ACCESS DETECTED",
-            f"{flask.request.path}\n{datetime.datetime.now()}\n{flask.request.remote_addr}",
-        )
-
-
 """@app.route("/test", methods=["GET"])
 def test():
     d:list = []
