@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My App</title>
+
+  <!-- Material Symbols (optional, for icons) -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <!-- Roboto Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <!-- Material You CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/hiratazx/material-you-css@latest/material-you.css">
+</head>
+<body>
+  {%if card%}
+  <div style="display: flex;
+  justify-content: center;
+  align-items: center;">
+<div class="md-card md-card-elevated" style="max-width: 90%; margin-bottom:30pt; margin-top:30pt;">
+  <img class="md-card-media" src="{{img}}" alt="..." style="height: 70%;">
+  <div class="md-card-content">
+    <p class="md-title-large">{{t}}</p>
+    <p class="md-body-medium md-text-on-surface-variant">Procento lidí proti tomuto plakátu:</p>
+    <div class="md-progress-linear">
+  <div class="md-progress-linear-track" style="width: {{percent}}%;"></div>
+</div>
+<p class="md-body-medium md-text-on-surface-variant">{{percent}}% z {{resps}} lidí.</p>
+  </div>
+  <div class="md-card-actions">
+    <button class="md-btn md-btn-filled">Jsem pro!</button>
+    <button class="md-btn md-btn-filled">Jsem proti!</button>
+  </div>
+</div>
+</div>
+{%endif%}
+<button class="md-btn md-btn-filled"
+  onclick="document.getElementById('my-dialog').classList.add('md-dialog-open')">
+  Vyjádřit se
+</button>
+</br>
+
+<div class="md-dialog-scrim" id="my-dialog"
+  onclick="this.classList.remove('md-dialog-open')">
+
+  <div class="md-dialog" onclick="event.stopPropagation()">
+    <form action="/ai_redirect" >
+    <h2 class="md-dialog-headline">Zadejte kód na nálepce:</h2>
+    <div class="md-dialog-content">
+      <div class="md-text-field md-text-field-filled">
+        <input type="text" id="code" name="code" placeholder="{{t}}">
+        <label for="code">Kód:</label>
+        <!-- <span class="md-text-field-support">Zadejte kód napsaný na nálepce</span> -->
+    </div>
+    </div>
+    <div class="md-dialog-actions">
+      <button class="md-btn md-btn-text"
+        onclick="document.getElementById('my-dialog').classList.remove('md-dialog-open')">
+        Zrušit
+      </button>
+      <button class="md-btn md-btn-filled" type="submit" value="Submit">Vyjádřit se</button>
+    </form>
+    </div>
+  </div>
+  
+</div>
+
+
+
+
+</body>
+</html>

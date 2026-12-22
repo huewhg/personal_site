@@ -132,7 +132,7 @@ for t in tags:
     att[t] = attrs
 att["a"].discard("rel")
 # print(att)
-
+eightBallList:list[str] = ["test", "darker, yet darker", "fuuuck", "mwah"]
 # print(nh3.ALLOWED_ATTRIBUTES)
 cln = nh3.Cleaner(
     tags=allowed_tags,
@@ -148,6 +148,8 @@ print(cwd)
 GUESTBOOK_PATH = str(cwd.parent) + "/disk/guestbook.txt"
 ODYSSEY_PWD_PATH = str(cwd.parent) + "/disk/odyssey_PWD.txt"
 CHATROOM_PATH = str(cwd.parent) + "/disk/chatroom.txt"
+SLOP_IMG_PATH = str(cwd.parent) + "/disk/slop_imgs"
+SLOP_DB_PATH = str(cwd.parent) + "/disk/ai_db.txt"
 if not os.path.exists(str(cwd.parent) + "/disk/"):
     os.mkdir(str(cwd.parent) + "/disk/")
 UAP_PATH = "static/UAP"
@@ -173,6 +175,29 @@ for i in range(len(UAPS)):
     UAPS[i] = f"{UAP_PATH}/{UAPS[i]}"
 
 
+@dataclass
+class slop:
+    code: str
+    name: str
+    img_name: str
+    num_against:int = 0
+    num_resps:int = 0
+
+
+slops: list[slop] = []
+with open(SLOP_DB_PATH, "r") as f:
+    # print(f)
+    r = f.readlines()
+    for i in r:
+        slop_parts = i.strip("\n").split("|")
+        # print(slop_parts)
+        s: slop = slop(slop_parts[0], slop_parts[1], slop_parts[2], slop_parts[3], slop_parts[4])
+        origin_path:str = str(cwd.parent) + "/disk/slop_imgs/"+ s.img_name
+        os.system(f"cp {origin_path} ./static/slop_imgs")
+        slops.append(s)
+
+
+# print(slops)
 def check_deadlines_and_send_emails(delay=10):
     """
     Worker function for checking whether a deadline is over, marking it so, and sending emails notifying so.
@@ -319,7 +344,9 @@ def orion():
     r += f"\n(FUCK YOU - SENDS YOU {num} EXCLAMATION MARKS!)"
     return r
 
-
+@app.route("/eight", methods=["GET"])
+def eight():
+    return flask.jsonify(eightBallList)
 @app.route("/", methods=["GET"])
 def main():
     global last_cpu
@@ -400,29 +427,61 @@ def maya():
         "maya.html",
         **context,
     )
+
+
 @app.errorhandler(HTTPException)
 def handle_exception(e):
     context = {
-            "code": e.code,
-            "name": e.name,
-            "description": e.description,
-        }
-    
-    return flask.render_template("error.html",**context)
+        "code": e.code,
+        "name": e.name,
+        "description": e.description,
+    }
+
+    return flask.render_template("error.html", **context)
+
 
 @app.route("/ai", methods=["GET"])
 def ai():
-    while True:
-        try:
-            flask.abort(random.randint(100,599))
-            break
-        except LookupError:
-            pass
-    context = {}
+    context = {"t": "none", "card":False}
     return flask.render_template(
         "ai.html",
         **context,
     )
+
+
+@app.route("/ai_redirect", methods=["GET", "POST"])
+def ai_redirect():
+    code = flask.request.args["code"]
+    err:str = "!"
+    err_slop:slop
+    for slop_ex in slops:
+        if slop_ex.code == err:
+            err_slop = slop_ex
+        elif slop_ex.code == code.strip().strip("!"):
+            context = {
+                "t": slop_ex.name,
+                "img": f"/static/slop_imgs/{slop_ex.img_name}",
+                "percent": int(slop_ex.num_against)/int(slop_ex.num_resps)*100,
+                "resps":slop_ex.num_resps,
+                "card": True
+            }
+            return flask.render_template(
+                    "ai.html",
+                    **context,)
+            
+    context = {
+                "t": err_slop.name,
+                "img":f"/static/slop_imgs/{err_slop.img_name}", 
+                "card":False
+                }
+    return flask.render_template(
+        "ai.html",
+        **context,
+    )
+
+@app.route("/ai_respond", methods=["POST"])
+def ai_respond():
+    pass
 @app.route("/images", methods=["GET"])
 def img():
     headers = {
@@ -612,20 +671,22 @@ def guestbook():
         "guestbook.html",
         **context,
     )
+
+
 @app.route("/odyssey_check_pwd", methods=["GET"])
 def odyssey_check_pwd():
     resp = flask.redirect("/chatroom")
     ph = PasswordHasher()
-    with open(ODYSSEY_PWD_PATH,"r") as f:
-        hash:str = ph.hash(f.read().strip().strip("\n"))
+    with open(ODYSSEY_PWD_PATH, "r") as f:
+        hash: str = ph.hash(f.read().strip().strip("\n"))
     try:
         ph.verify(hash, "ILoveFeetAndMensa")
-        
+
         resp.set_cookie("uid", str(users.index(per)))
     except:
         pass
     return resp
-    
+
 
 @app.route("/guestbook_add", methods=["POST"])
 def guestbook_add():
