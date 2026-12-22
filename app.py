@@ -153,6 +153,11 @@ eightBallList: list[str] = [
     "My sources say no",
     "Outlook not so good",
     "Very doubtful",
+    "DARK DARKER YET DARKER",
+    "THE DARKNESS KEEPS GROWING",
+    "THE SHADOWS CUTTING DEEPER",
+    "PHOTON READINGS NEGATIVE",
+    "THIS NEXT EXPERIMENT\nSEEMS\nVERY\nVERY\nINTERESTING",
 ]
 # print(nh3.ALLOWED_ATTRIBUTES)
 cln = nh3.Cleaner(
