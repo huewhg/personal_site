@@ -16,7 +16,7 @@ import captcha
 import mail
 from argon2 import PasswordHasher
 from werkzeug.exceptions import HTTPException
-
+import base64
 
 @dataclass
 class signature:
@@ -330,7 +330,9 @@ def orion():
 
 @app.route("/eight", methods=["GET"])
 def eight():
-    return flask.jsonify(eightBallList)
+    return base64.b64encode(flask.json.dumps(eightBallList).encode("utf-8")).decode(
+        "ascii"
+    )
 @app.route("/", methods=["GET"])
 def main():
     global last_cpu
